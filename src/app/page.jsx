@@ -50,7 +50,11 @@ export default function Home() {
   //   loadTodos();
   // }, []);
 
-  const { data, isLoading, error } = useQuery({
+  const {
+    data: todos,
+    isLoading,
+    error,
+  } = useQuery({
     queryKey: ["todos"],
     queryFn: fetchTodos,
   });
@@ -75,7 +79,7 @@ export default function Home() {
       <div className="max-w-md mx-auto mt-8">
         {/* <TodoForm loadTodos={loadTodos} /> */}
         <h2 className="text-2xl font-bold mb-4">할 일 목록</h2>
-        <TodoList todos={data} />
+        <TodoList todos={todos} />
       </div>
     </div>
   );

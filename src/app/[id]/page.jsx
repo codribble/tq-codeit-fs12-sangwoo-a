@@ -30,9 +30,13 @@ export default function TodoDetailPage() {
   //   fetchTodoDetail();
   // }, [id]);
 
-  const { data, isLoading, error } = useQuery({
+  const {
+    data: todo,
+    isLoading,
+    error,
+  } = useQuery({
     queryKey: ["todos", id],
-    queryFn: () => fetchTodo(id),
+    queryFn: async () => await fetchTodo(id),
   });
 
   // console.log(data);
@@ -66,13 +70,13 @@ export default function TodoDetailPage() {
 
           <div className="mb-4">
             <h2 className="text-lg font-semibold">제목</h2>
-            <p className="mt-2 p-2 bg-gray-100 rounded">{data?.title}</p>
+            <p className="mt-2 p-2 bg-gray-100 rounded">{todo?.title}</p>
           </div>
 
           <div className="mb-4">
             <h2 className="text-lg font-semibold">상태</h2>
             <p className="mt-2 p-2 bg-gray-100 rounded">
-              {data?.completed ? "완료됨" : "미완료"}
+              {todo?.completed ? "완료됨" : "미완료"}
             </p>
           </div>
         </div>
