@@ -3,31 +3,39 @@
 import { useEffect, useState } from "react";
 import { fetchTodo, fetchTodos } from "@/api/todos";
 import { useParams, useRouter } from "next/navigation";
+import { useQuery } from "@tanstack/react-query";
 
 export default function TodoDetailPage() {
   const { id } = useParams();
   const router = useRouter();
 
-  const [todo, setTodo] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState(null);
+  // const [todo, setTodo] = useState(null);
+  // const [isLoading, setIsLoading] = useState(true);
+  // const [error, setError] = useState(null);
 
-  useEffect(() => {
-    const fetchTodoDetail = async () => {
-      try {
-        setIsLoading(true);
-        const data = await fetchTodo(id);
-        setTodo(data);
-      } catch (err) {
-        console.error("할 일 상세 정보를 가져오는 중 오류 발생:", err);
-        setError("할 일 상세 정보를 가져오는데 실패했습니다.");
-      } finally {
-        setIsLoading(false);
-      }
-    };
+  // useEffect(() => {
+  //   const fetchTodoDetail = async () => {
+  //     try {
+  //       setIsLoading(true);
+  //       const data = await fetchTodo(id);
+  //       setTodo(data);
+  //     } catch (err) {
+  //       console.error("할 일 상세 정보를 가져오는 중 오류 발생:", err);
+  //       setError("할 일 상세 정보를 가져오는데 실패했습니다.");
+  //     } finally {
+  //       setIsLoading(false);
+  //     }
+  //   };
 
-    fetchTodoDetail();
-  }, [id]);
+  //   fetchTodoDetail();
+  // }, [id]);
+
+  const { data, isLoading, error } = useQuery({
+    queryKey: ["todos", id],
+    queryFn: () => fetchTodo(id),
+  });
+
+  // console.log(data);
 
   if (isLoading) {
     return (
@@ -58,13 +66,13 @@ export default function TodoDetailPage() {
 
           <div className="mb-4">
             <h2 className="text-lg font-semibold">제목</h2>
-            <p className="mt-2 p-2 bg-gray-100 rounded">{todo?.title}</p>
+            <p className="mt-2 p-2 bg-gray-100 rounded">{data?.title}</p>
           </div>
 
           <div className="mb-4">
             <h2 className="text-lg font-semibold">상태</h2>
             <p className="mt-2 p-2 bg-gray-100 rounded">
-              {todo?.completed ? "완료됨" : "미완료"}
+              {data?.completed ? "완료됨" : "미완료"}
             </p>
           </div>
         </div>
