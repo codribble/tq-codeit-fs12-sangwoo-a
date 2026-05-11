@@ -8,14 +8,14 @@ import { useQuery } from "@tanstack/react-query";
 export default function TodoList() {
   const {
     data: todos,
-    isLoading,
+    isPending,
     error,
   } = useQuery({
     queryKey: ["todos"],
     queryFn: fetchTodos,
   });
 
-  if (isLoading) {
+  if (isPending) {
     return (
       <div className="container mx-auto px-4 py-8 text-center">로딩 중...</div>
     );
