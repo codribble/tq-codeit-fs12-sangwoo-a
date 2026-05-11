@@ -5,6 +5,8 @@ import { fetchTodo, fetchTodos } from "@/api/todos";
 import { useParams, useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 
+const MINUTES = 1000 * 60;
+
 export default function TodoDetailPage() {
   const { id } = useParams();
   const router = useRouter();
@@ -37,6 +39,7 @@ export default function TodoDetailPage() {
   } = useQuery({
     queryKey: ["todos", id],
     queryFn: async () => await fetchTodo(id),
+    gcTime: MINUTES * 10,
   });
 
   // console.log(data);
